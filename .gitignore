@@ -1,0 +1,17 @@
+/target
+node_modules/
+/ui/dist
+*.log
+
+target-*/
+ui/dist/
+ui/node_modules/
+app/gen/schemas/
+
+# Secrets and local editor state
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.idea/

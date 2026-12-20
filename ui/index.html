@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Opal</title>
+</head>
+<body data-mode="hidden">
+  <main id="stage">
+    <form class="view bar" id="v-command" autocomplete="off">
+      <canvas class="sphere" data-theme="prism" data-size="30" aria-hidden="true"></canvas>
+      <input id="task" class="field" type="text" placeholder="Aufgabe" aria-label="Aufgabe" spellcheck="false" />
+      <button class="bars" type="button" aria-label="Mikrofon stummschalten" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>
+      <span class="model-wrap">
+        <button type="button" id="model" class="model" aria-controls="models" aria-expanded="false">
+          <span id="model-name">Haiku 5.5</span>
+          <span id="effort-stack" class="effort-stack" aria-hidden="true"></span>
+        </button>
+        <div id="models" class="pop" role="group" aria-label="Modell" data-open="false" aria-hidden="true" inert></div>
+      </span>
+    </form>
+
+    <div class="view live-dock" id="v-listening" role="status" aria-label="Opal Status" data-phase="listening" data-has-reply="false">
+      <div class="live-pill">
+        <canvas class="sphere" data-theme="prism" data-size="26" aria-hidden="true"></canvas>
+        <button class="bars" type="button" aria-label="Mikrofon stummschalten" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>
+        <span class="live-status" id="live-status"></span>
+      </div>
+      <div class="live-reply" id="live-reply" aria-live="polite"></div>
+    </div>
+
+    <div class="view card" id="v-choice">
+      <div class="head"><canvas class="sphere" data-theme="warm" data-size="24" aria-hidden="true"></canvas><p class="q"></p></div>
+      <div class="opts" role="group"></div>
+    </div>
+
+    <form class="view card" id="v-text" autocomplete="off">
+      <div class="head"><canvas class="sphere" data-theme="warm" data-size="24" aria-hidden="true"></canvas><p class="q"></p></div>
+      <div class="inrow">
+        <input class="field" type="text" aria-label="Antwort" spellcheck="false" />
+        <button type="submit" class="enter" aria-label="Senden">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13 3v5.5H4M7 5.5 4 8.5l3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <div class="view card handover" id="v-handover" data-compact="true" data-playing="false">
+      <div class="head"><canvas class="sphere" data-theme="warm" data-size="24" aria-hidden="true"></canvas><p class="q">Pausiert</p></div>
+      <div class="opts"><button type="button" class="btn" id="resume">Weiter</button></div>
+      <div class="pause-dock" role="group" aria-label="Pausiert">
+        <canvas class="sphere" data-theme="warm" data-size="22" aria-hidden="true"></canvas>
+        <button type="button" class="pp-single" id="pp-toggle" aria-label="Weiter" aria-pressed="false">
+          <svg class="ic-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.6 3.1c0-.7.75-1.14 1.36-.79l7.15 4.11c.6.35.6 1.22 0 1.57l-7.15 4.11c-.61.35-1.36-.09-1.36-.79V3.1Z" fill="currentColor"/></svg>
+          <svg class="ic-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.8" width="3.1" height="10.4" rx="1.2" fill="currentColor"/><rect x="9.4" y="2.8" width="3.1" height="10.4" rx="1.2" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

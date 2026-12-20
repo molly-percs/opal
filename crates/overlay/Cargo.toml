@@ -1,0 +1,17 @@
+[package]
+name = "opal-overlay"
+description = "Native Win32 visuals and hotkey: edge halo, click ripple, Left Ctrl + Left Alt tap."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+publish.workspace = true
+
+[dependencies]
+opal-core.workspace = true
+windows.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+opal-desktop.workspace = true

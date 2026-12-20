@@ -1,0 +1,18 @@
+[package]
+name = "opal-desktop"
+description = "Win32 perception and execution: UIA scan, GDI capture, SendInput, window management."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+publish.workspace = true
+
+[dependencies]
+opal-core.workspace = true
+windows.workspace = true
+image.workspace = true
+base64.workspace = true
+anyhow.workspace = true
+
